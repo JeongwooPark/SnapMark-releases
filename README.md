@@ -6,7 +6,7 @@ SnapMark는 화면을 캡처해 화살표·글상자·번호로 설명을 달고
 
 ![SnapMark 편집기 — 캡처에 번호·화살표·말풍선을 달고 레이어로 나눈 모습](images/layers.webp)
 
-- 버전 2026.3.4 · Windows 10(19041 이상) / Windows 11, x64
+- 버전 2026.4.0 · Windows 10(19041 이상) / Windows 11, x64
 - 제작: (주)스마트플래닝 · 박정우
 - 라이선스: [Apache License 2.0](LICENSE)
 
