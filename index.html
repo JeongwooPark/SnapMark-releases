@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">SnapMark — 찍고, 설명하고, 보내기까지 한 번에</title>
+<meta name="description" data-i18n-attr="content:meta.description" content="SnapMark는 Windows용 화면 캡처·편집·녹화 프로그램입니다. PrintScreen 한 번으로 캡처하고, 화살표·번호·흐림으로 설명을 달고, 녹화와 단계별 설명서까지. 이미지 AI 도구는 내 PC 안에서 동작합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jeongwoopark.github.io/SnapMark-releases/">
+<meta property="og:title" data-i18n-attr="content:meta.title" content="SnapMark — 찍고, 설명하고, 보내기까지 한 번에">
+<meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="Windows용 화면 캡처·편집·녹화. 내 PC에서 도는 AI 도구, 자동 보관 라이브러리, 단계별 설명서.">
+<meta property="og:image" content="https://jeongwoopark.github.io/SnapMark-releases/shots/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a38cf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238a76ff'/%3E%3Cstop offset='1' stop-color='%234e3ace'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 22l3.5-1 9-9-2.5-2.5-9 9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="alternate" hreflang="ko" href="https://jeongwoopark.github.io/SnapMark-releases/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://jeongwoopark.github.io/SnapMark-releases/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://jeongwoopark.github.io/SnapMark-releases/?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://jeongwoopark.github.io/SnapMark-releases/?lang=zh-Hans">
+<link rel="alternate" hreflang="x-default" href="https://jeongwoopark.github.io/SnapMark-releases/">
+<link rel="preload" as="script" href="scenes.js">
+<link rel="preload" as="script" href="scenes-help.js">
+<link rel="stylesheet" href="scene-parts.css">
+<link rel="stylesheet" href="site.css">
+<script src="i18n.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
+
+<!-- ═══════════ 첫 화면: 제목이 캡처 선택 영역 안에 있다 ═══════════ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="주요 메뉴">
+      <a class="brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="SnapMark 처음으로"><span class="logo" data-logo></span>SnapMark</a>
+      <a class="link" href="#jobs" data-i18n="nav.features">기능</a>
+      <a class="link" href="#ai" data-i18n="nav.privacy">AI·보안</a>
+      <a class="link" href="#learn" data-i18n="nav.learn">배우기</a>
+      <a class="link" href="#faq" data-i18n="nav.faq">자주 묻는 질문</a>
+      <select id="langSel" data-i18n-attr="aria-label:nav.lang" aria-label="언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select>
+      <a class="get-link" href="#download" data-i18n="nav.download">무료 다운로드</a>
+    </nav>
+    <div class="sel" id="sel">
+      <span class="guide top"></span><span class="guide bottom"></span><span class="guide left"></span><span class="guide right"></span>
+      <span class="size" id="selSize" aria-hidden="true"></span>
+      <h1 data-i18n="hero.title">찍고, 설명하고,<br>보내기까지 한 번에.</h1>
+      <i style="left:0%;top:0%"></i><i style="left:50%;top:0%"></i><i style="left:100%;top:0%"></i><i style="left:0%;top:50%"></i><i style="left:100%;top:50%"></i><i style="left:0%;top:100%"></i><i style="left:50%;top:100%"></i><i style="left:100%;top:100%"></i>
+    </div>
+    <div class="under">
+      <p data-i18n="hero.lead">PrintScreen 한 번으로 캡처하고, 화살표·번호·흐림으로 바로 설명을 답니다. 녹화, 단계별 설명서, 자동 보관까지 하나의 프로그램으로.</p>
+      <div>
+        <div class="toolbar">
+          <a class="main" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="hero.download">무료로 다운로드</span></a>
+          <a class="sub" href="#jobs" data-i18n="hero.tour">1분 둘러보기</a>
+        </div>
+        <p class="fact" data-i18n="hero.fact">Windows 10·11 / 오픈 소스 / 4개 언어</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ 편집기 그림과 세 단계 ═══════════ -->
+<section class="stagewrap wrap" data-i18n-attr="aria-label:steps.label" aria-label="쓰는 순서">
+  <div class="big">
+    <button class="zoom" type="button"><img src="shots/home-tools.webp" data-i18n-img="shots/home-tools.webp" data-i18n-attr="alt:shot.tools" alt="SnapMark 편집기에서 캡처에 번호, 화살표, 말풍선을 단 모습" width="1264" height="852"></button>
+    <span class="pin" style="left:0;top:7.9%" aria-hidden="true">1</span><span class="pin" style="left:67.5%;top:39%" aria-hidden="true">2</span><span class="pin" style="left:100%;top:7.9%" aria-hidden="true">3</span>
+  </div>
+  <ol class="three">
+    <li><b aria-hidden="true">1</b><div><h3 data-i18n="steps.capture.title">찍기</h3><p data-i18n="steps.capture.desc">PrintScreen을 누르고 끌기만 하면 됩니다. 표·그림·창은 마우스를 올리면 알아서 잡혀요.</p></div></li>
+    <li><b aria-hidden="true">2</b><div><h3 data-i18n="steps.explain.title">설명하기</h3><p data-i18n="steps.explain.desc">화살표, 글자, 단계 번호, 흐림, 스포트라이트. 그린 것은 언제든 다시 고칩니다.</p></div></li>
+    <li><b aria-hidden="true">3</b><div><h3 data-i18n="steps.send.title">보내기</h3><p data-i18n="steps.send.desc">Ctrl+C로 복사해 메신저에 붙여넣기. PDF·발표 자료·이메일·GIF로도 한 번에.</p></div></li>
+  </ol>
+</section>
+
+<!-- ═══════════ 할 일로 찾기 (목록과 재생기는 site.js) ═══════════ -->
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <h2 data-i18n="jobs.title">지금 하려는 일은 무엇인가요?</h2>
+    <p class="lead" data-i18n="jobs.sub">고르면 실제 프로그램 동작을 그대로 옮긴 애니메이션이 나옵니다.</p>
+    <div class="jobs-grid">
+      <div class="job-list" id="jobList" role="tablist" aria-orientation="vertical" data-i18n-attr="aria-label:jobs.label" aria-label="할 일"></div>
+      <div id="jobPanel" role="tabpanel">
+        <div class="player" id="jobPlayer"></div>
+        <div class="job-text"><h3 id="jobTitle"></h3><p id="jobDesc"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 내 손에 맞게 ═══════════ -->
+<section>
+  <div class="wrap fit">
+    <div class="fit-media"><img src="shots/home-settings.webp" data-i18n-img="shots/home-settings.webp" data-i18n-attr="alt:fit.settings.alt" alt="설정 창: 왼쪽에 아홉 쪽, 오른쪽에 편집기 설정" width="960" height="730" class="shot" loading="lazy"><img src="shots/home-command-search.webp" data-i18n-img="shots/home-command-search.webp" data-i18n-attr="alt:fit.search.alt" alt="기능 검색에서 모자이크를 찾은 모습" width="560" height="252" class="shot over" loading="lazy"></div>
+    <div>
+      <h2 data-i18n="fit.title">내 손에 맞게 놓으세요.</h2>
+      <dl class="rows">
+        <div><dt data-i18n="fit.tools.title">쓰는 도구만 왼쪽에</dt><dd data-i18n="fit.tools.desc">도구를 넣고 빼고, 끌어서 순서를 바꿉니다.</dd></div>
+        <div><dt data-i18n="fit.settings.title">설정은 창 하나에</dt><dd data-i18n="fit.settings.desc">아홉 쪽에 모두 모았고, 이름으로 바로 찾습니다.</dd></div>
+        <div><dt data-i18n="fit.search.title">메뉴가 기억나지 않으면 Ctrl+K</dt><dd data-i18n="fit.search.desc">비슷한 말로 찾아도 나오고, 그 자리에서 실행됩니다.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ AI·보안 ═══════════ -->
+<section class="ai" id="ai">
+  <div class="wrap">
+    <h2 data-i18n="ai.title">AI는 똑똑하게, <span class="nb">캡처는 내 PC 안에.</span></h2>
+    <p class="lead" data-i18n="ai.sub">기능마다 처리하는 곳을 표로 확인하세요.</p>
+    <div class="ai-grid">
+      <table>
+        <thead><tr><th scope="col" data-i18n="ai.col.what">하는 일</th><th scope="col" data-i18n="ai.col.where">처리하는 곳</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="ai.row.image">해상도 높이기, 배경 지우기</th><td data-i18n="ai.where.local">이 PC</td></tr>
+          <tr><th scope="row" data-i18n="ai.row.erase">개체·글자 지우기, 개체 옮기기</th><td data-i18n="ai.where.local">이 PC</td></tr>
+          <tr><th scope="row" data-i18n="ai.row.face">얼굴 자동 가리기</th><td data-i18n="ai.where.local">이 PC</td></tr>
+          <tr><th scope="row" data-i18n="ai.row.llm">요약·번역·질문 (이 PC의 Ollama)</th><td data-i18n="ai.where.local">이 PC</td></tr>
+          <tr><th scope="row" data-i18n="ai.row.cloud">직접 연결한 클라우드 AI</th><td class="out" data-i18n="ai.where.consent">동의했을 때만 외부</td></tr>
+        </tbody>
+      </table>
+      <button class="zoom" type="button"><img src="shots/home-ai-eraser.webp" data-i18n-img="shots/home-ai-eraser.webp" data-i18n-attr="alt:ai.alt" alt="개체 지우기 창: 지울 곳을 칠한 모습" width="964" height="651" class="shot" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 실제 화면 ═══════════ -->
+<section id="shots">
+  <div class="wrap">
+    <h2 data-i18n="shots.title">실제 화면입니다.</h2>
+    <div class="shots-grid">
+      <figure><button class="zoom" type="button"><img src="shots/home-library.webp" data-i18n-img="shots/home-library.webp" data-i18n-attr="alt:shots.library.alt" alt="라이브러리: 날짜별로 모인 캡처와 왼쪽 필터" width="1264" height="852" loading="lazy"></button><figcaption data-i18n="shots.library.cap">라이브러리. 저장을 잊어도 캡처는 남고, 그림 속 글자로도 찾습니다.</figcaption></figure>
+      <figure><button class="zoom" type="button"><img src="shots/home-steps.webp" data-i18n-img="shots/home-steps.webp" data-i18n-attr="alt:shots.steps.alt" alt="단계 편집: 단계 목록과 화면, 설명" width="1264" height="852" loading="lazy"></button><figcaption data-i18n="shots.steps.cap">단계 편집. 클릭할 때마다 쌓인 화면을 설명서로 내보냅니다.</figcaption></figure>
+      <figure><button class="zoom" type="button"><img src="shots/home-video-range.webp" data-i18n-img="shots/home-video-range.webp" data-i18n-attr="alt:shots.video.alt" alt="동영상 편집: 타임라인에서 구간을 고른 모습" width="1264" height="852" loading="lazy"></button><figcaption data-i18n="shots.video.cap">동영상. 편집기 안에서 구간을 골라 MP4나 GIF로 저장합니다.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 배우기 ═══════════ -->
+<section class="learn" id="learn">
+  <div class="wrap">
+    <h2 data-i18n="learn.title">프로그램이 직접 가르쳐 줍니다.</h2>
+    <div class="learn-grid">
+      <button class="zoom" type="button"><img src="shots/tutorial-guide.webp" data-i18n-img="shots/tutorial-guide.webp" data-i18n-attr="alt:learn.guide.alt" alt="자습서: 실제 편집기 위에서 누를 곳을 강조하고 옆에 지시 카드를 보여 주는 모습" width="1086" height="700" class="shot" loading="lazy"></button>
+      <dl class="rows">
+        <div><dt data-i18n="learn.guide.title">실제 화면 위에서 따라 하는 자습서</dt><dd data-i18n="learn.guide.desc">누를 곳만 밝히고 짚어 줍니다. 연습용 화면을 쓰므로 내 캡처는 그대로입니다.</dd></div>
+        <div><dt data-i18n="learn.help.title">F1을 누르면 지금 화면의 도움말</dt><dd data-i18n="learn.help.desc">모든 주제에 애니메이션과 실제 화면 그림이 있습니다.</dd></div>
+        <div><dt data-i18n="learn.wizard.title">처음 설정 마법사</dt><dd data-i18n="learn.wizard.desc">단축키, 저장 위치, 테마, 자동 실행을 처음 한 번만 고르면 끝.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 자주 묻는 질문 ═══════════ -->
+<section id="faq">
+  <div class="wrap faq">
+    <h2 data-i18n="faq.title">자주 묻는 질문</h2>
+    <div>
+      <details open><summary><span data-i18n="faq.free.q">정말 무료인가요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="faq.free.a">네. SnapMark는 Apache-2.0 라이선스의 오픈 소스 프로그램으로, 개인과 회사 모두 무료로 쓸 수 있습니다.</p></details>
+      <details><summary><span data-i18n="faq.system.q">어떤 컴퓨터에서 쓸 수 있나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="faq.system.a">64비트 Windows 10(버전 2004 이상)과 Windows 11에서 동작합니다. 설치 파일 하나로 설치되며 관리자 권한이 없어도 됩니다.</p></details>
+      <details><summary><span data-i18n="faq.ai.q">AI 기능을 쓰면 캡처가 외부로 전송되나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="faq.ai.a">연결한 서비스에 따라 달라집니다. 이미지 AI 도구는 내려받은 모델로 PC 안에서 처리합니다. 대화형 AI(LLM)도 이 PC의 Ollama 등을 쓸 수 있습니다. 다른 기기의 서버를 선택하면 요청 내용이 해당 기기로 전송되고, 클라우드 AI는 직접 연결하고 외부 전송에 동의한 경우에만 사용합니다.</p></details>
+      <details><summary><span data-i18n="faq.prtsc.q">PrintScreen 키를 다른 프로그램이 쓰고 있어요.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="faq.prtsc.a">처음 설정 마법사나 설정에서 캡처 단축키를 바꿀 수 있습니다. Windows의 PrintScreen 연결을 켜고 끄는 것도 프로그램 안에서 안내합니다.</p></details>
+      <details><summary><span data-i18n="faq.storage.q">캡처는 어디에 저장되나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="faq.storage.a">라이브러리 폴더에 날짜별로 자동 보관됩니다. 폴더 위치는 처음 설정이나 설정에서 바꿀 수 있고, 원하는 형식(PNG·JPG·PDF 등)으로 따로 저장할 수도 있습니다.</p></details>
+      <details><summary><span data-i18n="faq.update.q">업데이트는 어떻게 하나요?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p data-i18n="faq.update.a">새 버전이 나오면 프로그램이 알려 드리고, 누르면 받아서 설치까지 합니다. 업데이트 뒤에는 새로 생긴 기능만 짧게 소개해 드려요.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 받기 ═══════════ -->
+<section class="get" id="download">
+  <div class="wrap get-grid">
+    <h2 data-i18n="final.title">첫 캡처는 PrintScreen 한 번.</h2>
+    <div>
+      <a class="btn solid" href="https://github.com/JeongwooPark/SnapMark-releases/releases/latest" data-dl="msi" rel="noopener"><span data-i18n="final.download">Windows용 다운로드</span><small data-dl-info></small></a>
+      <a class="btn outline" href="https://github.com/JeongwooPark/SnapMark-releases/releases/latest" data-dl="zip" rel="noopener" data-i18n="final.portable">무설치판 (zip)</a>
+      <p class="more"><a href="https://github.com/JeongwooPark/SnapMark-releases/releases/latest" data-dl="sums" rel="noopener" data-i18n="final.sums">체크섬</a><a href="https://github.com/JeongwooPark/SnapMark-releases/releases/latest" data-dl="notes" rel="noopener" data-i18n="final.notes">이번 버전에서 바뀐 점</a><a href="https://github.com/JeongwooPark/SnapMark-releases/releases" rel="noopener" data-i18n="final.older">이전 버전</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>SnapMark</b> <span data-i18n="foot.copyright">© 2026 (주)스마트플래닝, Apache-2.0</span></p>
+    <nav data-i18n-attr="aria-label:foot.label" aria-label="바닥글 메뉴">
+      <a href="privacy.html" data-policy="privacy" data-i18n="foot.privacy">개인정보 처리방침</a><a href="ai-policy.html" data-policy="ai-policy" data-i18n="foot.aiPolicy">AI 이용 정책</a><a href="support.html" data-policy="support" data-i18n="foot.support">고객지원</a>
+      <a id="ai-report-email" href="mailto:polemic.pad@gmail.com?subject=%5BSnapMark%20AI%20%EC%8B%A0%EA%B3%A0%5D" data-i18n="foot.aiReport">AI 결과 신고</a>
+      <a id="support-email" href="mailto:polemic.pad@gmail.com"><span data-email>polemic.pad@gmail.com</span></a>
+    </nav>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" data-i18n-attr="aria-label:lightbox.label" aria-label="그림 크게 보기">
+  <button class="close" type="button" data-i18n-attr="aria-label:lightbox.close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

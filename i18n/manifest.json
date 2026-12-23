@@ -1,0 +1,21 @@
+{
+  "site": [
+    "ko",
+    "en",
+    "ja",
+    "zh-Hans"
+  ],
+  "scenes": [
+    "ko",
+    "en",
+    "ja",
+    "zh-Hans"
+  ],
+  "helpImg": [],
+  "shots": [
+    "en",
+    "ja",
+    "zh-Hans"
+  ],
+  "policies": {}
+}

@@ -1,0 +1,55 @@
+/* 자동 복사: SnapMark/Web/tour.css — 직접 고치지 말 것 */
+/* ══ 장면 공용 부품 (무대 안: 900×420 좌표) ══ */
+.abs { position: absolute; }
+.wallpaper { position: absolute; inset: -20px; background: radial-gradient(120% 90% at 20% 10%, #3a2d8f 0%, transparent 55%), radial-gradient(90% 80% at 90% 90%, #0f6d7a 0%, transparent 60%), linear-gradient(135deg, #1a1440, #0d1a33);
+  background-size: cover; background-position: center; }
+.wallpaper.img { background-image: url(img/wallpaper.jpg), radial-gradient(120% 90% at 20% 10%, #3a2d8f 0%, transparent 55%), linear-gradient(135deg, #1a1440, #0d1a33); }
+.vignette { position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(0,0,0,.35)); pointer-events: none; }
+
+.win { position: absolute; border-radius: 10px; background: #fbfbfe; color: #1d1c2b; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 24px 60px rgba(5,5,20,.45), 0 4px 14px rgba(5,5,20,.25); font-size: 12px; }
+.win.dark { background: #1e1e28; color: #e9e8f3; box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.55); }
+.win .bar { height: 30px; display: flex; align-items: center; padding: 0 0 0 12px; gap: 8px; font-size: 11.5px; color: #55536a; background: #f1f0f7; border-bottom: 1px solid #e4e2ee; }
+.win.dark .bar { background: #262632; color: #a9a7bd; border-bottom-color: #30303e; }
+.win .bar .ctl { margin-left: auto; display: flex; height: 100%; }
+.win .bar .ctl span { width: 34px; display: grid; place-items: center; font-size: 11px; opacity: .7; }
+.win .bar .ico { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #8672fc, #4e3ace); }
+.win .body { position: absolute; left: 0; right: 0; top: 30px; bottom: 0; }
+
+.line { height: 7px; border-radius: 4px; background: #e3e1ec; }
+.win.dark .line { background: #34344a; }
+.photo { background-size: cover; background-position: center; }
+.ph-landscape { background-image: url(img/landscape.jpg), linear-gradient(160deg, #ffb46a 0%, #f78ca0 35%, #6a7fd6 70%, #2d3b6e 100%); }
+.ph-city { background-image: url(img/city.jpg), linear-gradient(160deg, #2b3a67, #e07a5f); }
+.ph-food { background-image: url(img/food.jpg), linear-gradient(160deg, #f4d35e, #ee964b); }
+.ph-product { background-image: url(img/product.jpg), linear-gradient(160deg, #e9d8c4, #b08968); }
+.ph-portrait { background-image: url(img/portrait.jpg), linear-gradient(160deg, #a8c0ff, #3f2b96); }
+.ph-team { background-image: url(img/team.jpg), linear-gradient(160deg, #cfd9df, #e2ebf0); }
+
+.cursor { position: absolute; left: 0; top: 0; width: 22px; height: 22px; z-index: 50; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); will-change: transform; }
+.cursor.cross { width: 26px; height: 26px; }
+.ripple { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); z-index: 49; opacity: 0; pointer-events: none; }
+.ripple.accent { border-color: #8a76ff; }
+
+.key { position: absolute; min-width: 64px; height: 44px; padding: 0 14px; border-radius: 10px; display: grid; place-items: center;
+  background: linear-gradient(180deg, #ffffff, #e9e8f2); color: #2a2940; font: 600 14px var(--font); letter-spacing: .02em;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 4px 0 #b9b7c9, 0 10px 22px rgba(0,0,0,.35); will-change: transform; }
+.key.down { box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 1px 0 #b9b7c9, 0 4px 10px rgba(0,0,0,.3); }
+
+.toast { position: absolute; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 12px;
+  background: rgba(30,30,42,.92); color: #f2f1fa; backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 14px 34px rgba(0,0,0,.45); font-size: 12px; }
+.toast b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+.toast small { color: #b5b3c8; }
+.toast .thumb { width: 64px; height: 42px; border-radius: 7px; }
+
+.badge { position: absolute; padding: 3px 8px; border-radius: 6px; background: #7c66fc; color: #fff; font: 600 11px var(--font); white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 4px 10px rgba(80,60,200,.4); }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 99px; background: rgba(255,255,255,.1); color: #fff;
+  font-size: 13px; font-weight: 500; backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset, 0 8px 20px rgba(0,0,0,.25); white-space: nowrap; }
+.pill svg { width: 16px; height: 16px; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 40; }
+.checker { background-color: #fff; background-image: linear-gradient(45deg, #e6e6ee 25%, transparent 25%), linear-gradient(-45deg, #e6e6ee 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e6e6ee 75%), linear-gradient(-45deg, transparent 75%, #e6e6ee 75%);
+  background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
+.label { position: absolute; font-size: 11px; font-weight: 600; color: #fff; letter-spacing: .02em; }
+.glass { position: absolute; border-radius: 14px; background: rgba(22,22,34,.72); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.4); color: #eeedf7; }
+.wallpaper.img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,30,.18), rgba(10,8,30,.38)); }
+.rec .pause-badge { display: none; }
