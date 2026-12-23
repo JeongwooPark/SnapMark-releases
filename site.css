@@ -164,6 +164,12 @@ html[lang="ja"] .get h2 { font-size: clamp(34px, 4.8vw, 64px); }
 .btn.outline { margin-top: 10px; padding: 16px 22px; border: 2px solid var(--ink); }
 .btn.outline:hover { background: rgba(23, 20, 43, .08); }
 .more { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 15px; }
+.req-title { margin-top: 34px; font-size: 17px; font-weight: 700; }
+.req { margin: 8px 0 0; font-size: 15px; }
+.req > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid rgba(23, 20, 43, .22); }
+.req dt { font-weight: 700; }
+.req dd { margin: 0; }
+.req-note { padding-top: 10px; border-top: 1px solid rgba(23, 20, 43, .22); font-size: 14px; line-height: 1.6; }
 
 /* ── 바닥글 */
 .foot { background: var(--ink); color: #c5c1de; padding: 44px 0; font-size: 15px; }
@@ -220,6 +226,7 @@ html[lang="ja"] .get h2 { font-size: clamp(34px, 4.8vw, 64px); }
 @media (max-width: 480px) {
   .get-link { display: none; }
   .toolbar svg { display: none; }
+  .btn.solid { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
