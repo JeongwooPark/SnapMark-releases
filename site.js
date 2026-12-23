@@ -128,6 +128,7 @@
   })();
 
   let job = 0;
+  let goJob = () => { };   // 지금 언어의 목록에서 항목 고르기 (buildJobs가 넣는다)
   function buildJobs() {
     const jobs = [
       ['steps', t('job.steps.name', '설명서 만들기'), t('job.steps.title', '클릭만 하세요'), t('job.steps.desc', '단계 캡처를 켜고 평소처럼 일하면 클릭마다 화면과 설명이 쌓입니다. 발표 자료·웹 문서·Markdown으로 내보내세요.')],
@@ -167,9 +168,57 @@
       e.preventDefault();
       go(to, true);
     };
+    goJob = go;
     go(Math.min(job, jobs.length - 1));
   }
   buildJobs();
+
+  // ── 손가락으로 옆으로 넘기기: 화면이 손을 따라 움직이고, 충분히 밀거나 빠르게 튕기면 다음·이전 항목
+  {
+    const panel = $('#jobPanel');
+    let from = null;      // { id, x, y, dx, side, trail } — side: 가로로 넘기는 중인가, trail: 최근 위치(튕긴 속도 계산)
+    const slide = (a, b, ms) => reduce ? Promise.resolve() : panel.animate(
+      [{ transform: `translateX(${a}px)`, opacity: a ? .35 : 1 }, { transform: `translateX(${b}px)`, opacity: b ? .35 : 1 }],
+      { duration: ms, easing: 'cubic-bezier(.2, .8, .2, 1)' }).finished.catch(() => { });
+    const reset = () => { panel.style.transform = ''; from = null; };
+    panel.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || !e.isPrimary) return;
+      from = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, side: false, trail: [[e.timeStamp, e.clientX]] };
+    });
+    panel.addEventListener('pointermove', e => {
+      if (!from || e.pointerId !== from.id) return;
+      const dx = e.clientX - from.x, dy = e.clientY - from.y;
+      from.trail.push([e.timeStamp, e.clientX]);
+      while (from.trail.length > 2 && e.timeStamp - from.trail[0][0] > 100) from.trail.shift();
+      if (!from.side) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+        from.side = true;
+        panel.setPointerCapture(e.pointerId);
+      }
+      from.dx = dx;
+      if (!reduce) panel.style.transform = `translateX(${dx}px)`;
+    });
+    panel.addEventListener('pointerup', e => {
+      if (!from || e.pointerId !== from.id) return;
+      const { dx, side, trail } = from;
+      reset();
+      if (!side) return;
+      const w = panel.clientWidth, [t0, x0] = trail[0];
+      const speed = (e.clientX - x0) / Math.max(1, e.timeStamp - t0);   // px/ms, 손을 떼기 직전
+      const fast = Math.abs(dx) > 24 && Math.abs(speed) > .3 && Math.sign(speed) === Math.sign(dx);
+      if (Math.abs(dx) < w * .22 && !fast) { slide(dx, 0, 200); return; }
+      const dir = dx < 0 ? 1 : -1;
+      goJob(job + dir);
+      slide(dir * w * .6, 0, 280);
+    });
+    // 위아래로 스크롤하기 시작하면 브라우저가 손짓을 가져간다
+    panel.addEventListener('pointercancel', e => {
+      if (!from || e.pointerId !== from.id) return;
+      const { dx, side } = from;
+      reset();
+      if (side) slide(dx, 0, 200);
+    });
+  }
 
   // ── 언어를 바꾸면 장면과 목록을 그 언어로 (연달아 바꿔도 차례대로)
   let queue = Promise.resolve();

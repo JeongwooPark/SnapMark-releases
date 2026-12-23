@@ -95,7 +95,9 @@ html[lang="ja"] .sel h1, html[lang="zh-Hans"] .sel h1 { font-size: clamp(36px, 7
 .three p { color: var(--soft); margin-top: 4px; }
 
 /* ── 할 일로 찾기 */
-.jobs { background: var(--mist); margin-top: 120px; }
+.jobs { background: var(--mist); margin-top: 120px; overflow-x: clip; }
+/* 가로 손짓은 site.js가 받아 항목을 넘기고, 세로 스크롤과 확대는 브라우저가 맡는다 */
+#jobPanel { touch-action: pan-y pinch-zoom; }
 .jobs-grid { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 56px; margin-top: 52px; align-items: start; }
 .job-list { display: grid; }
 .job-list button { padding: 13px 0; border: 0; border-top: 1px solid var(--rule); background: none; text-align: left; cursor: pointer; font-size: 21px; font-weight: 600; letter-spacing: -.015em; color: var(--soft); }
