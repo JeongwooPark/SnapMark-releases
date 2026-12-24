@@ -544,7 +544,7 @@
   add({
     id: 'about', dur: 7, title: N_('SnapMark 정보 창'),
     build(root) {
-      const ver = window.SNAP_VERSION || '2026.7.1';
+      const ver = window.SNAP_VERSION || '2026.7.2';
       root.innerHTML = `${desk}
         <div class="win dark" style="left:210px;top:24px;width:480px;height:372px"><div class="bar"><i class="ico"></i>${_t('SnapMark 정보')}<div class="ctl"><span>✕</span></div></div>
           <div class="body" style="padding:18px 22px">
