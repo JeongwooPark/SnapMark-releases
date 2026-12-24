@@ -329,6 +329,52 @@
     },
   });
 
+  // ── 자막: 말소리(파형)를 읽어 시간이 붙은 글로 바꾸고, 재생하면 화면 아래에 나온다
+  add({
+    id: 'subtitle', dur: 11, title: N_('말소리를 자막으로'),
+    build(root) {
+      const said = [
+        [.04, .29, '00:01', _t('이 컵은 손으로 빚었습니다.')],
+        [.36, .62, '00:05', _t('손잡이가 넓어 잡기 편합니다.')],
+        [.69, .95, '00:09', _t('식기세척기에 넣어도 됩니다.')],
+      ];
+      const W = 500, bars = 84;
+      const voice = i => said.findIndex(([a, b]) => i / bars >= a && i / bars <= b);
+      const high = i => voice(i) < 0 ? 4 : 10 + 30 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .53 + 1));
+      root.innerHTML = `${dark}
+        <div class="abs photo ph-product" style="left:34px;top:26px;width:${W}px;height:252px;border-radius:10px;overflow:hidden">
+          <div data-r="cap" style="position:absolute;left:24px;right:24px;bottom:16px;text-align:center;opacity:0"><span data-r="capt" style="display:inline-block;padding:7px 14px;border-radius:7px;background:rgba(10,10,16,.82);color:#fff;font-size:16px;font-weight:600;line-height:1.35"></span></div></div>
+        <div class="abs" style="left:34px;top:296px;width:${W}px;height:56px;border-radius:8px;background:#20202c;overflow:hidden">
+          ${Array.from({ length: bars }, (_, i) => `<i data-r="bar" style="position:absolute;left:${(i + .5) / bars * W - 1.5}px;top:${28 - high(i) / 2}px;width:3px;height:${high(i)}px;border-radius:2px;background:#5a5870"></i>`).join('')}
+          <div data-r="ph" style="position:absolute;top:0;left:0;width:2px;height:56px;background:#ffc846"></div></div>
+        <div class="abs" data-r="st" style="left:34px;top:366px;width:${W}px;font-size:12.5px;color:#b9b7cc"></div>
+        <div class="glass" style="left:560px;top:26px;width:306px;height:326px;padding:16px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:12px"><span style="width:18px;height:18px;display:grid;color:#b9aefc">${I.ai}</span>${_t('자막')}</div>
+          ${said.map(([, , at]) => `<div data-r="row" style="display:flex;gap:10px;padding:10px;border-radius:8px;margin-bottom:6px;font-size:13px;line-height:1.45;min-height:58px;opacity:.25"><span style="flex:none;color:#a9a7bd;font-variant-numeric:tabular-nums">${at}</span><span data-r="txt" style="color:#f1f0fa"></span></div>`).join('')}
+          <div data-r="srt" style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:#c9ffe5;opacity:0">${ok}${_t('자막 파일(SRT)도 저장')}</div></div>`;
+      const r = refs(root);
+      const rows = arr(r.row), txts = arr(r.txt), wave = arr(r.bar);
+      return t => {
+        // 0.6~5.6초: 말소리를 훑으며 글로 바꾼다. 6.4초부터: 다시 재생하며 자막이 나온다
+        const scan = seg(t, .6, 5.6), replay = seg(t, 6.6, 10.6);
+        const at = t < 6.4 ? scan : replay;
+        css(r.ph, { left: at * (W - 2) + 'px' });
+        wave.forEach((el, i) => css(el, { background: voice(i) >= 0 && i / bars <= scan ? '#8a76ff' : '#5a5870' }));
+        const now = said.findIndex(([a, b]) => at >= a && at <= b + .03);
+        said.forEach(([a, b, , text], i) => {
+          const p = seg(scan, a, b);
+          txts[i].textContent = typed(text, p);
+          css(rows[i], { opacity: p > 0 ? 1 : .25, background: now === i && (t < 5.8 || t > 6.6) ? 'rgba(124,102,252,.26)' : 'transparent' });
+        });
+        css(r.srt, { opacity: seg(t, 5.7, 6.1) });
+        const on = t > 6.6 && now >= 0;
+        css(r.cap, { opacity: on ? 1 : 0 });
+        if (on) r.capt.textContent = said[now][3];
+        r.st.textContent = t < 5.7 ? _t('말소리를 글로 바꾸는 중… {0}%', Math.round(scan * 100)) : t < 6.6 ? _t('자막 {0}줄을 만들었습니다', said.length) : _t('재생하면 자막이 함께 나옵니다');
+      };
+    },
+  });
+
   // ── AI 지우기·얼굴 가리기
   add({
     id: 'erase', dur: 8.5, title: N_('개체 지우기와 얼굴 자동 가리기'),
@@ -544,7 +590,7 @@
   add({
     id: 'about', dur: 7, title: N_('SnapMark 정보 창'),
     build(root) {
-      const ver = window.SNAP_VERSION || '2026.7.3';
+      const ver = window.SNAP_VERSION || '2026.8.0';
       root.innerHTML = `${desk}
         <div class="win dark" style="left:210px;top:24px;width:480px;height:372px"><div class="bar"><i class="ico"></i>${_t('SnapMark 정보')}<div class="ctl"><span>✕</span></div></div>
           <div class="body" style="padding:18px 22px">
