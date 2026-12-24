@@ -662,7 +662,7 @@
             ${lines(0, 152, [180, 150, 170], 13)}
           </div>`, 'style="left:0;top:0;width:440px;height:368px"')}</div>
         <div class="glass" data-r="up" style="left:598px;top:118px;width:276px;padding:16px">
-          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span style="width:40px;height:40px;flex:none">${LOGO}</span><div><div style="font-size:13.5px;font-weight:600">${_t('새 버전 2026.7.2')}</div><div style="font-size:11px;color:#a9a7bd">${_t('바뀐 내용을 보고 설치하세요')}</div></div></div>
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span style="width:40px;height:40px;flex:none">${LOGO}</span><div><div style="font-size:13.5px;font-weight:600">${_t('새 버전 2026.7.3')}</div><div style="font-size:11px;color:#a9a7bd">${_t('바뀐 내용을 보고 설치하세요')}</div></div></div>
           <div data-r="btn" style="height:34px;border-radius:9px;background:linear-gradient(180deg,#8a76ff,#6c55f2);display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:600"><span style="width:15px;height:15px;display:grid">${I.download}</span><span data-r="bt">${_t('지금 업데이트')}</span></div>
           <div style="height:5px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden"><i data-r="pg" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#8a76ff,#3ccf8e)"></i></div>
           <div data-r="st" style="font-size:11px;color:#a9a7bd;margin-top:7px">&nbsp;</div>
