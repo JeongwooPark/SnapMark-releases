@@ -8,7 +8,7 @@
    * 아래 RELEASE_VERSION의 파일 주소를 쓴다. 새 릴리즈를 올리면 RELEASE_VERSION도 함께 올릴 것.
    */
   const REPO = 'JeongwooPark/SnapMark-releases';
-  const RELEASE_VERSION = '2026.7.0';
+  const RELEASE_VERSION = '2026.7.1';
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -244,7 +244,7 @@
         notes: `${base}/tag/v${ver}`,
       };
       $$('[data-dl]').forEach(a => { if (links[a.dataset.dl]) a.href = links[a.dataset.dl]; });
-      // 단추 안의 작은 글: '2026.7.0, 211MB' (번역할 말이 없다)
+      // 단추 안의 작은 글: '2026.7.1, 211MB' (번역할 말이 없다)
       $('[data-dl-info]').textContent = ver + mb(assets[`SnapMark-${ver}-x64.msi`]?.size);
     };
     apply(RELEASE_VERSION);

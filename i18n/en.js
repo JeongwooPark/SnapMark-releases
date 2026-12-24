@@ -203,7 +203,7 @@
   "Ctrl+Shift+N 새 레이어": "Ctrl+Shift+N New layer",
   "Ctrl+J 복제": "Ctrl+J Duplicate",
   "Ctrl+E 아래와 병합": "Ctrl+E Merge down",
-  "새 버전 2026.7.0": "New version 2026.7.0",
+  "새 버전 2026.7.1": "New version 2026.7.1",
   "바뀐 내용을 보고 설치하세요": "Review changes and install",
   "지금 업데이트": "Update now",
   "내려받는 중… {0}%": "Downloading… {0}%",
